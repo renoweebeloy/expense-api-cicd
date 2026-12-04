@@ -36,3 +36,6 @@ def check_budget(allowance: float):
     amounts = [item["amount"] for item in items]
     remaining = calculate_remaining_budget(allowance, amounts)
     return {"allowance": allowance, "remaining": remaining}
+@app.get("/")
+def root():
+    return {"message": "Expense Tracker API is running", "docs": "/docs"}
